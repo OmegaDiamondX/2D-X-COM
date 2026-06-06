@@ -42,13 +42,13 @@ export class UnitManager {
         
         const enemyDefs = {
             alings: [
-                { name: 'Алинг', hp: 30, attack: 20, defense: 10, accuracy: 60, role: "swarm" }
+                { name: 'Алинг', hp: 20, attack: 10, defense: 10, accuracy: 40, role: "swarm" }
             ],
             sniper: { name: 'Вражеский снайпер', hp: 70, ap: 2, attack: 16, defense: 4, accuracy: 85, role: 'sniper' },
-            brute: { name: 'Толстяк', hp: 130, ap: 1, attack: 22, defense: 8, accuracy: 60, role: 'brute' },
+            brute: { name: 'Толстяк', hp: 130, ap: 1, attack: 22, defense: 8, accuracy: 60, role: 'brute', moveRange: 1},
             mage: { name: 'Маг', hp: 80, ap: 2, attack: 8, defense: 4, accuracy: 70, role: 'support', textureKey: 'enemy_support_unit' },
-            summoner: { name: 'Призыватель', hp: 60, ap: 2, attack: 6, defense: 4, accuracy: 60, role: 'summoner', moveRange: 2, maxSummonedUnits: 3,minionRoles: ['swarm'],minionConfigs: [{ 
-                    name: 'Алинг (миньон)', hp: 25, attack: 15, defense: 8, accuracy: 50, role: "swarm", moveRange: 4 
+            summoner: { name: 'Призыватель', hp: 60, ap: 2, attack: 6, defense: 4, accuracy: 60, role: 'summoner', moveRange: 2, maxSummonedUnits: 5,minionRoles: ['swarm'],minionConfigs: [{ 
+                    name: 'Алинг (миньон)', hp: 15, attack: 10, defense: 8, accuracy: 40, role: "swarm", moveRange: 4 
                 }]
             }
         };
@@ -881,21 +881,5 @@ export class UnitManager {
         unit.sprite.setVisible(false);
         unit.marker.setVisible(false);
         unit.nameLabel.setVisible(false);
-        if (unit.type === 'enemy') {
-            const points = this._getKillPoints(unit);
-            this.scene.addScore(points);
-        }
-        this.scene.checkWinLose();
-    }
-
-    _getKillPoints(unit) {
-        switch (unit.role) {
-            case 'summoner': return 60;
-            case 'support':  return 50;
-            case 'brute':    return 40;
-            case 'sniper':   return 30;
-            case 'swarm':    return 10;
-            default:         return 15;
-        }
     }
 }
